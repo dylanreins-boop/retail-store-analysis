@@ -1,0 +1,6 @@
+submarket,hexes,mean_suitability,max_suitability,mean_pop_3km,mean_comp_dist_m,mean_max_aadt
+The Strip (Resort Corridor),51,0.489,0.561,46938.0,955.0,156549.0
+North Las Vegas,192,0.475,0.654,54441.0,1552.0,38221.0
+Summerlin,283,0.424,0.698,48543.0,1493.0,33811.0
+Centennial Hills,137,0.414,0.532,40829.0,1700.0,23623.0
+Henderson,303,0.371,0.589,32253.0,2069.0,37042.0

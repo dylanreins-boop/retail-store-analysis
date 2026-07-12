@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# QGIS working files
+*.qgz~
+*.qgs~
+*.gpkg-shm
+*.gpkg-wal
