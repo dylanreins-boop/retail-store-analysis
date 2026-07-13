@@ -15,6 +15,10 @@ both in **QGIS** (full click-by-click tutorial + PyQGIS scripts) and in
 
 ![Suitability map](outputs/maps/suitability.png)
 
+**TL;DR of the findings:** [notebooks/vegas_retail_findings.ipynb](notebooks/vegas_retail_findings.ipynb)
+— an executed notebook with the ranking tables, maps, cost comparison, and
+conclusions (renders directly on GitHub).
+
 ## Results
 
 Suitability per submarket (weighted overlay: population 40%, competitor
