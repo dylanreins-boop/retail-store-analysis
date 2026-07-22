@@ -45,6 +45,20 @@ npm run dev
 
 Try ZIP **89101** (Las Vegas), **10001** (NYC), or **78701** (Austin).
 
+## Going live + real prices
+
+See **[DEPLOY.md](DEPLOY.md)** for the full walkthrough:
+
+- **Deploy to Vercel** (~15 min, free) — root directory `grocery-compare`.
+- **Turn on real Kroger-family prices** (free) — register at
+  [developer.kroger.com](https://developer.kroger.com) and set
+  `KROGER_CLIENT_ID` / `KROGER_CLIENT_SECRET` (see `.env.example`). Kroger,
+  Ralphs, Fry's, King Soopers, **Smith's**, Fred Meyer, QFC, etc. then show a
+  **"✓ Live prices"** badge with real per-store prices — updated live on every
+  request. No keys set = sample prices, so it never breaks.
+- Walmart/Target need a paid managed-scraper API (SerpApi/Unwrangle); don't
+  self-scrape a public app.
+
 ## How the data works
 
 | Layer | Source | Real or sample? |

@@ -12,6 +12,12 @@ export interface Store {
   driveUpUrl: string | null;
   onlineShopUrl: string | null;
   website: string | null;
+  // Which pricing source can quote this store. "sample" = generated data;
+  // "kroger" = live Kroger Products API (real prices).
+  pricingSource: "sample" | "kroger";
+  // Kroger location id, present only when pricingSource === "kroger". Used to
+  // fetch per-store prices from the Kroger Products API.
+  krogerLocationId?: string;
 }
 
 export interface StoreSearchResult {

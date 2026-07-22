@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { buildCatalog } from "@/lib/catalog";
+import { buildPricedCatalog } from "@/lib/pricing";
 import type { Store } from "@/lib/types";
 
 // POST /api/catalog   body: { stores: Store[] }
@@ -21,5 +21,5 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  return NextResponse.json({ products: buildCatalog(stores) });
+  return NextResponse.json({ products: await buildPricedCatalog(stores) });
 }

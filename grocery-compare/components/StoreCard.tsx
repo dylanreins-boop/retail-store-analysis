@@ -35,6 +35,11 @@ export function StoreCard({
       </div>
 
       <div className="mt-3 flex flex-wrap gap-2">
+        {store.pricingSource === "kroger" && (
+          <span className="rounded-full bg-brand-100 px-2 py-0.5 text-xs font-medium text-brand-700">
+            ✓ Live prices
+          </span>
+        )}
         {store.hasDriveUp && (
           <span className="rounded-full bg-blue-100 px-2 py-0.5 text-xs font-medium text-blue-700">
             🚗 Drive-up

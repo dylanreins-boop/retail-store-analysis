@@ -36,7 +36,10 @@ const FALLBACK_ZIPS: Record<string, LatLng> = {
   "78701": { lat: 30.2711, lng: -97.7437, place: "Austin, TX" },
 };
 
-function haversineMi(a: LatLng, b: { lat: number; lng: number }): number {
+export function haversineMi(
+  a: { lat: number; lng: number },
+  b: { lat: number; lng: number }
+): number {
   const R = 3958.8; // Earth radius in miles
   const dLat = ((b.lat - a.lat) * Math.PI) / 180;
   const dLng = ((b.lng - a.lng) * Math.PI) / 180;
@@ -110,6 +113,7 @@ function buildStore(el: OverpassElement, center: LatLng): Store | null {
     driveUpUrl: brand.driveUpUrl,
     onlineShopUrl: brand.onlineShopUrl,
     website: tags.website ?? brand.website,
+    pricingSource: "sample",
   };
 }
 
@@ -181,6 +185,7 @@ function sampleStores(center: LatLng): Store[] {
         driveUpUrl: brand.driveUpUrl,
         onlineShopUrl: brand.onlineShopUrl,
         website: brand.website,
+        pricingSource: "sample",
       } as Store;
     })
     .sort((a, b) => a.distanceMi - b.distanceMi);

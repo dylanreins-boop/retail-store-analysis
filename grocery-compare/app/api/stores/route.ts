@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { findStores, isValidZip } from "@/lib/stores";
+import { isValidZip } from "@/lib/stores";
+import { discoverStores } from "@/lib/pricing";
 
 // GET /api/stores?zip=89101&radius=6
 // Returns grocery stores near a ZIP centroid (real data via OSM Overpass,
@@ -16,7 +17,7 @@ export async function GET(req: NextRequest) {
     );
   }
 
-  const result = await findStores(zip, radius);
+  const result = await discoverStores(zip, radius);
   if (!result) {
     return NextResponse.json(
       { error: `Couldn't locate ZIP ${zip}. Try another nearby ZIP.` },
