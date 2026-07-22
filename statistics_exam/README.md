@@ -1,7 +1,8 @@
 # 📊 PSY 230 — Statistics Practice Exam
 
-A randomized, self-grading **75-question practice midterm** for an introductory
-statistics course (PSY 230), built with [Streamlit](https://streamlit.io/).
+A randomized, self-grading **30-question practice midterm** (5 points each, **150
+points total**) for an introductory statistics course (PSY 230), built with
+[Streamlit](https://streamlit.io/).
 
 It's designed for repeated practice: the questions and the numbers inside them are
 **different every time you take it**, so you can drill the concepts instead of
@@ -11,10 +12,12 @@ memorizing one specific test.
 
 ## ✨ Features
 
-- **75 randomized questions** pulled from a large bank of question generators.
+- **30 randomized questions**, each worth **5 points** (150 points total), pulled
+  from a large bank of question generators.
 - **Every question has a "💡 Show Hint" button** that explains the method without
   giving away the answer.
-- **Automatic grading** with a score, percentage, and letter grade at the end.
+- **Automatic grading** with a points total, score, percentage, and letter grade at
+  the end.
 - **Full review of every miss** — for each question you got wrong, it shows your
   answer, the correct answer, and a **step-by-step worked explanation**.
 - **"Missed by topic" summary** so you can see which areas to study.
@@ -82,7 +85,7 @@ score."**
 
 - Each topic has a small **generator function** that builds a fresh question with
   random numbers, the correct answer, a hint, and a worked explanation.
-- `build_exam(seed)` samples a balanced, de-duplicated set of 75 questions.
+- `build_exam(seed)` samples a balanced, de-duplicated set of 30 questions.
 - Numeric answers are graded with a small tolerance (so rounding is okay), and
   normal-curve areas are computed exactly with `math.erf`, matching a standard
   Z-table to 4 decimal places.

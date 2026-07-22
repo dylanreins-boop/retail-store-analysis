@@ -27,7 +27,8 @@ from fractions import Fraction
 
 import streamlit as st
 
-EXAM_LENGTH = 75
+EXAM_LENGTH = 30
+POINTS_PER_QUESTION = 5
 
 # ---------------------------------------------------------------------------
 # Math helpers
@@ -869,8 +870,9 @@ def main():
     init_state()
 
     st.title("📊 PSY 230 — Statistics Practice Exam")
-    st.caption(f"{EXAM_LENGTH} randomized questions. New numbers and new questions every time. "
-               "Every question has a hint. You get a full explanation for anything you miss.")
+    st.caption(f"{EXAM_LENGTH} randomized questions worth {POINTS_PER_QUESTION} points each "
+               f"({EXAM_LENGTH * POINTS_PER_QUESTION} points total). New numbers and new questions "
+               "every time. Every question has a hint. You get a full explanation for anything you miss.")
 
     with st.sidebar:
         st.header("Controls")
@@ -916,9 +918,9 @@ def main():
         if st.session_state.submitted:
             is_correct, shown = grade(q, st.session_state.get(key))
             if is_correct:
-                st.success(f"✅ Correct — your answer: {shown}")
+                st.success(f"✅ Correct (+{POINTS_PER_QUESTION} pts) — your answer: {shown}")
             else:
-                st.error(f"❌ Incorrect — your answer: {shown}  \n"
+                st.error(f"❌ Incorrect (0 / {POINTS_PER_QUESTION} pts) — your answer: {shown}  \n"
                          f"**Correct answer: {q['answer_display']}**")
                 st.markdown(f"**How to solve it:** {q['explanation']}")
         st.divider()
@@ -932,15 +934,18 @@ def main():
     else:
         results = [grade(q, st.session_state.get(f"ans_{i}")) for i, q in enumerate(exam)]
         correct_count = sum(1 for c, _ in results if c)
+        points = correct_count * POINTS_PER_QUESTION
+        total_points = len(exam) * POINTS_PER_QUESTION
         pct = correct_count / len(exam) * 100
 
         st.header("📋 Your Results")
-        c1, c2, c3 = st.columns(3)
-        c1.metric("Score", f"{correct_count} / {len(exam)}")
-        c2.metric("Percentage", f"{pct:.1f}%")
+        c1, c2, c3, c4 = st.columns(4)
+        c1.metric("Points", f"{points} / {total_points}")
+        c2.metric("Questions", f"{correct_count} / {len(exam)}")
+        c3.metric("Percentage", f"{pct:.1f}%")
         letter = ("A" if pct >= 90 else "B" if pct >= 80 else "C" if pct >= 70
                   else "D" if pct >= 60 else "F")
-        c3.metric("Letter grade", letter)
+        c4.metric("Letter grade", letter)
 
         if pct == 100:
             st.balloons()
