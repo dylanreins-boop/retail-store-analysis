@@ -20,11 +20,21 @@ Question dictionary schema
 
 from __future__ import annotations
 
+import inspect
 import random
 from dataclasses import dataclass, field
 from typing import Callable, Dict, List, Optional
 
 import streamlit as st
+
+# Streamlit renamed the "fill the container" flag from `use_container_width` to
+# `width="stretch"`. Detect which one this install accepts so the exam runs on
+# older Streamlit builds too (Community Cloud does not always match the pin).
+_FILL = (
+    {"width": "stretch"}
+    if "width" in inspect.signature(st.button).parameters
+    else {"use_container_width": True}
+)
 
 Question = Dict[str, object]
 BankBuilder = Callable[[random.Random], List[Question]]
@@ -184,15 +194,15 @@ def _render_navigation(config: ExamConfig, state: dict) -> None:
     left, middle, right = st.columns([1, 1, 1])
 
     with left:
-        if st.button("⬅️ Previous", disabled=index == 0, width="stretch"):
+        if st.button("⬅️ Previous", disabled=index == 0, **_FILL):
             state["index"] = max(0, index - 1)
             st.rerun()
     with middle:
-        if st.button("🏁 Finish & grade", type="primary", width="stretch"):
+        if st.button("🏁 Finish & grade", type="primary", **_FILL):
             state["phase"] = "review"
             st.rerun()
     with right:
-        if st.button("Next ➡️", disabled=index >= total - 1, width="stretch"):
+        if st.button("Next ➡️", disabled=index >= total - 1, **_FILL):
             state["index"] = min(total - 1, index + 1)
             st.rerun()
 
@@ -227,10 +237,10 @@ def _render_sidebar(config: ExamConfig, state: dict) -> bool:
                 st.rerun()
 
         st.divider()
-        if st.button("🔄 New randomized exam", width="stretch"):
+        if st.button("🔄 New randomized exam", **_FILL):
             _start_exam(config, state, None)
             st.rerun()
-        if st.button("🚪 Back to start screen", width="stretch"):
+        if st.button("🚪 Back to start screen", **_FILL):
             state["phase"] = "start"
             st.rerun()
     return show_all
@@ -259,7 +269,7 @@ def _render_start(config: ExamConfig, state: dict) -> None:
         )
         seed_text = st.text_input("Seed", value="", key=f"{config.course_code}_seed")
 
-    if st.button("▶️ Start practice exam", type="primary", width="stretch"):
+    if st.button("▶️ Start practice exam", type="primary", **_FILL):
         seed: Optional[int] = None
         if seed_text.strip():
             try:
@@ -284,12 +294,12 @@ def _render_review_gate(config: ExamConfig, state: dict) -> None:
         st.success("All questions answered.")
 
     col1, col2 = st.columns(2)
-    if col1.button("⬅️ Keep working", width="stretch"):
+    if col1.button("⬅️ Keep working", **_FILL):
         state["phase"] = "taking"
         if unanswered:
             state["index"] = unanswered[0] - 1
         st.rerun()
-    if col2.button("✅ Grade my exam", type="primary", width="stretch"):
+    if col2.button("✅ Grade my exam", type="primary", **_FILL):
         state["phase"] = "results"
         st.rerun()
 
@@ -330,7 +340,7 @@ def _render_results(config: ExamConfig, state: dict) -> None:
             }
         )
     st.markdown("**Where your points went**")
-    st.dataframe(rows, width="stretch", hide_index=True)
+    st.dataframe(rows, hide_index=True, **_FILL)
 
     st.divider()
     only_missed = st.toggle("Show only the ones I missed", value=False)
@@ -351,10 +361,10 @@ def _render_results(config: ExamConfig, state: dict) -> None:
 
     st.divider()
     col1, col2 = st.columns(2)
-    if col1.button("🔄 Take a new randomized exam", type="primary", width="stretch"):
+    if col1.button("🔄 Take a new randomized exam", type="primary", **_FILL):
         _start_exam(config, state, None)
         st.rerun()
-    if col2.button("🔁 Retry this same version", width="stretch"):
+    if col2.button("🔁 Retry this same version", **_FILL):
         _start_exam(config, state, state["seed"])
         st.rerun()
 
@@ -382,7 +392,7 @@ def run_exam(config: ExamConfig) -> None:
             for qi, q in enumerate(state["questions"]):
                 _render_question(config, state, qi, q)
                 st.divider()
-            if st.button("🏁 Finish & grade", type="primary", width="stretch"):
+            if st.button("🏁 Finish & grade", type="primary", **_FILL):
                 state["phase"] = "review"
                 st.rerun()
         else:
