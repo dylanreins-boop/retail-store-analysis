@@ -1,0 +1,4 @@
+# Practice exams (PSY 230 + BIO 202)
+# Only Streamlit is needed — all statistics are computed with the Python
+# standard library, so there is no NumPy/SciPy dependency.
+streamlit>=1.49
