@@ -1,0 +1,3 @@
+anthropic>=0.121.0
+streamlit>=1.40
+pytest>=8.0
